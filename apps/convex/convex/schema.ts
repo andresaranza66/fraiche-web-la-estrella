@@ -25,5 +25,14 @@ export default defineSchema({
       searchField: "searchText",
       filterFields: ["gender"],
     }),
+
+  // Counters for the chat agent's rate limits (one row per visitor per day, plus one global row per day).
+  chatLimits: defineTable({
+    key: v.string(),
+    day: v.string(),
+    count: v.number(),
+  })
+    .index("by_key", ["key"])
+    .index("by_day", ["day"]),
     
 });

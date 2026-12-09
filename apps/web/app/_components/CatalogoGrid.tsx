@@ -25,8 +25,7 @@ type PerfumeWithPrice = Perfume & { fromPrice: number | null };
   perfume: PerfumeWithPrice;
 }) {
   return (
-
-    <div className="flex h-full items-center rounded-2xl border border-[color:var(--color-neutral-200)] p-4 sm:gap-6 sm:p-6">
+    <div className="flex h-full items-center rounded-2xl border border-[color:var(--color-neutral-200)] p-4 sm:gap-6 sm:p-6 bg-[color:var(--color-neutral-100)]">
       <Link
         href={`/catalogos/${perfume.slug}`}
         className="relative block h-40 w-28 shrink-0 overflow-hidden rounded-xl bg-[color:var(--color-neutral-100)] sm:h-48 sm:w-36"

@@ -8,7 +8,14 @@
  * @module
  */
 
-import type * as myFunctions from "../myFunctions.js";
+import type * as agent_chat from "../agent/chat.js";
+import type * as agent_limits from "../agent/limits.js";
+import type * as agent_openai from "../agent/openai.js";
+import type * as agent_prompt from "../agent/prompt.js";
+import type * as agent_run from "../agent/run.js";
+import type * as agent_search from "../agent/search.js";
+import type * as agent_tools from "../agent/tools.js";
+import type * as crons from "../crons.js";
 import type * as perfumes from "../perfumes.js";
 import type * as seedPerfumesHelpers from "../seedPerfumesHelpers.js";
 
@@ -19,7 +26,14 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  myFunctions: typeof myFunctions;
+  "agent/chat": typeof agent_chat;
+  "agent/limits": typeof agent_limits;
+  "agent/openai": typeof agent_openai;
+  "agent/prompt": typeof agent_prompt;
+  "agent/run": typeof agent_run;
+  "agent/search": typeof agent_search;
+  "agent/tools": typeof agent_tools;
+  crons: typeof crons;
   perfumes: typeof perfumes;
   seedPerfumesHelpers: typeof seedPerfumesHelpers;
 }>;
