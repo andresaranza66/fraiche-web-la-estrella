@@ -254,6 +254,7 @@ useEffect(() => {
 
         <Link
           href="/admin"
+          prefetch={false}
           aria-label="Admin Panel"
           className="transition hover:text-gray-500 cursor-pointer"
         >
