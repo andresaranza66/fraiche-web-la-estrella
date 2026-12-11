@@ -2,7 +2,7 @@
 // We use plain fetch (no SDK) so you can see exactly what goes over the wire.
 
 // Cheap model by default. Override without touching code: set OPENAI_MODEL in the Convex dashboard.
-const DEFAULT_MODEL = "gpt-5-nano";
+const DEFAULT_MODEL = "gpt-6-luna";
 
 export type OutputItem = {
   type: string; // "message" | "function_call" | "reasoning"
