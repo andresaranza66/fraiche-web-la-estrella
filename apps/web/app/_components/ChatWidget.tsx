@@ -130,12 +130,12 @@ export default function ChatWidget() {
           aria-label="Asesor de fragancias"
           className="flex h-[min(34rem,calc(100dvh-7.5rem))] w-[min(23.5rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-[color:var(--color-neutral-200)] bg-white shadow-2xl"
         >
-          <header className="flex items-center justify-between bg-[color:var(--color-primary-700)] px-4 py-3 text-white">
+          <header className="flex items-center justify-between bg-[color:var(--color-primary-700)] px-5 py-4 text-white">
             <div>
-              <div className="text-base font-semibold font-[family-name:var(--font-headline)]">
+              <div className="text-xl font-bold leading-tight font-[family-name:var(--font-headline)]">
                 Asesor de fragancias
               </div>
-              <div className="text-xs text-white/80">Te ayudo a elegir tu perfume</div>
+              <div className="mt-0.5 text-sm text-white/95">Te ayudo a elegir tu perfume</div>
             </div>
             <button
               type="button"
@@ -277,7 +277,7 @@ export default function ChatWidget() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={open ? "Cerrar chat" : "Abrir chat con el asesor de fragancias"}
-        className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-[color:var(--color-primary-700)] text-white shadow-xl transition hover:scale-105 hover:bg-[color:var(--color-primary-800)] hover:cursor-pointer"
+        className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-[color:var(--color-primary-700)] text-white shadow-md transition hover:scale-105 hover:bg-[color:var(--color-primary-800)] hover:cursor-pointer"
       >
         {open ? <X size={24} /> : <MessageCircle size={24} />}
       </button>
