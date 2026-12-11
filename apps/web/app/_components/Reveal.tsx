@@ -32,7 +32,7 @@ export default function Reveal({
       (entries) => {
         // Keep observing: show when in view, hide when out, so it replays on every scroll
         const last = entries[entries.length - 1];
-        setVisible(last.isIntersecting);
+        if (last) setVisible(last.isIntersecting);
       },
       { threshold: 0, rootMargin: "0px 0px -10% 0px" }
     );
