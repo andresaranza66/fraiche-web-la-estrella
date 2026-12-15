@@ -56,7 +56,6 @@ export function searchPerfumes(perfumes: CatalogPerfume[], filters: SearchFilter
       const text = normalize(`${perfume.name} ${perfume.description ?? ""}`);
       const score =
         2 * tags.filter((t) => perfumeTags.includes(t)).length +
-        keywords.filter((k) => text.includes(k)).length;
         keywords.filter((k) => text.includes(k)).length +
         (ageGroup && perfume.ageGroups?.includes(ageGroup) ? 2 : 0);
       return { perfume, score };
@@ -64,8 +63,13 @@ export function searchPerfumes(perfumes: CatalogPerfume[], filters: SearchFilter
 
   const askedForSomething = tags.length > 0 || keywords.length > 0 || ageGroup !== null;
 
-  return scored
-    .filter((x) => !askedForSomething || x.score > 0)
+  // Strict pass: only perfumes that match something the customer asked for.
+  // If that finds nothing (e.g. the model sent a keyword that matches no perfume), don't return an
+  // empty list: fall back to everything that passed the hard rules (stock + gender), best score first.
+  const matches = scored.filter((x) => !askedForSomething || x.score > 0);
+  const pool = matches.length > 0 ? matches : scored;
+
+  return pool
     .sort((a, b) => b.score - a.score)
     .slice(0, MAX_RESULTS)
     .map(({ perfume }) => ({
