@@ -62,7 +62,6 @@ export function searchPerfumes(perfumes: CatalogPerfume[], filters: SearchFilter
       return { perfume, score };
     });
 
-  const askedForSomething = tags.length > 0 || keywords.length > 0;
   const askedForSomething = tags.length > 0 || keywords.length > 0 || ageGroup !== null;
 
   return scored
