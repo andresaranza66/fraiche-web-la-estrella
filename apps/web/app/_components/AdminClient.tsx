@@ -9,6 +9,15 @@ type Gender = "hombres" | "damas" | "unisex";
 
 const TAG_OPTIONS = ["citrico", "floral", "dulce", "amaderado", "oriental"] as const;
 
+const AGE_OPTIONS = [
+  { value: "menos-20", label: "Menos de 20" },
+  { value: "20-29", label: "20 a 29" },
+  { value: "30-39", label: "30 a 39" },
+  { value: "40-49", label: "40 a 49" },
+  { value: "50-59", label: "50 a 59" },
+  { value: "60+", label: "60 o más" },
+] as const;
+
 export default function AdminClient() {
   const upsert = useMutation(api.perfumes.upsert);
   const generateUploadUrl = useMutation(api.perfumes.generateUploadUrl);
@@ -17,6 +26,7 @@ export default function AdminClient() {
   const [slug, setSlug] = useState("");
   const [gender, setGender] = useState<Gender>("unisex");
   const [tags, setTags] = useState<string[]>([]);
+  const [ageGroups, setAgeGroups] = useState<string[]>([]);
   const [description, setDescription] = useState("");
   const [inStock, setInStock] = useState(true);
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -27,6 +37,12 @@ export default function AdminClient() {
   function toggleTag(tag: string) {
     setTags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
+  }
+
+  function toggleAge(age: string) {
+    setAgeGroups((prev) =>
+      prev.includes(age) ? prev.filter((a) => a !== age) : [...prev, age]
     );
   }
 
@@ -74,6 +90,7 @@ export default function AdminClient() {
         slug,
         gender,
         tags,
+        ageGroups: ageGroups.length ? ageGroups : undefined,
         description: description.trim() ? description.trim() : undefined,
         price,
         pricesByMl,
@@ -87,6 +104,7 @@ export default function AdminClient() {
       setName("");
       setSlug("");
       setTags([]);
+      setAgeGroups([]);
       setDescription("");
       setInStock(true);
       setGender("unisex");
@@ -244,6 +262,33 @@ export default function AdminClient() {
               }`}
             >
               {tag.charAt(0).toUpperCase() + tag.slice(1)}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Age Groups Section */}
+      <div className="rounded-xl border border-purple-100 bg-white p-8 shadow-sm">
+        <div className="mb-6">
+          <h2 className="text-xl font-semibold text-gray-900">Age Groups</h2>
+          <p className="mt-1 text-sm text-gray-600">
+            Ages this perfume is usually worn by (you can select several). The chat advisor uses this.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-3">
+          {AGE_OPTIONS.map((age) => (
+            <button
+              key={age.value}
+              type="button"
+              onClick={() => toggleAge(age.value)}
+              className={`rounded-full border-2 px-4 py-2 font-medium text-sm transition hover:cursor-pointer ${
+                ageGroups.includes(age.value)
+                  ? "border-purple-500 bg-purple-500 text-white shadow-md"
+                  : "border-gray-300 bg-white text-gray-700 hover:border-purple-300"
+              }`}
+            >
+              {age.label}
             </button>
           ))}
         </div>

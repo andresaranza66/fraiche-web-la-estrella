@@ -34,8 +34,13 @@ export const searchCatalogTool = {
         description:
           "Notas, ocasiones o nombres en español, una palabra cada uno. Ej: vainilla, noche, oficina, sauvage.",
       },
+      age: {
+        type: ["number", "null"],
+        description:
+          "Edad en años de quien usará el perfume, SOLO si el cliente la dijo (ej. 34). Si no, null. Los resultados traen ageGroups: las edades para las que el perfume suele usarse.",
+      },
     },
-    required: ["gender", "tags", "keywords"],
+    required: ["gender", "tags", "keywords", "age"],
     additionalProperties: false,
   },
   strict: true,
@@ -61,6 +66,7 @@ export const searchCatalog = internalQuery({
     ),
     tags: v.array(v.string()),
     keywords: v.array(v.string()),
+    age: v.union(v.number(), v.null()),
   },
   handler: async (ctx, args) => {
     const perfumes = await ctx.db.query("perfumes").take(500);

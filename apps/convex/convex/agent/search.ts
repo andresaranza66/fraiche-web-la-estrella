@@ -5,6 +5,7 @@ export type CatalogPerfume = {
   slug: string;
   gender: "hombres" | "damas" | "unisex";
   tags: string[];
+  ageGroups?: string[];
   description?: string;
   pricesByMl: Record<string, number>;
   inStock: boolean;
@@ -14,7 +15,18 @@ export type SearchFilters = {
   gender: CatalogPerfume["gender"] | null;
   tags: string[];
   keywords: string[];
+  age?: number | null; // customer's age in years, if they said it
 };
+
+// Same bands as perfumes.ageGroups in the schema.
+export function ageToGroup(age: number) {
+  if (age < 20) return "menos-20";
+  if (age < 30) return "20-29";
+  if (age < 40) return "30-39";
+  if (age < 50) return "40-49";
+  if (age < 60) return "50-59";
+  return "60+";
+}
 
 const MAX_RESULTS = 6;
 
@@ -30,6 +42,7 @@ function normalize(text: string) {
 export function searchPerfumes(perfumes: CatalogPerfume[], filters: SearchFilters) {
   const tags = filters.tags.map(normalize).filter(Boolean);
   const keywords = filters.keywords.map(normalize).filter(Boolean);
+  const ageGroup = filters.age != null ? ageToGroup(filters.age) : null;
 
   const scored = perfumes
     // Hard rules: never suggest something we can't sell or the wrong line.
@@ -44,10 +57,13 @@ export function searchPerfumes(perfumes: CatalogPerfume[], filters: SearchFilter
       const score =
         2 * tags.filter((t) => perfumeTags.includes(t)).length +
         keywords.filter((k) => text.includes(k)).length;
+        keywords.filter((k) => text.includes(k)).length +
+        (ageGroup && perfume.ageGroups?.includes(ageGroup) ? 2 : 0);
       return { perfume, score };
     });
 
   const askedForSomething = tags.length > 0 || keywords.length > 0;
+  const askedForSomething = tags.length > 0 || keywords.length > 0 || ageGroup !== null;
 
   return scored
     .filter((x) => !askedForSomething || x.score > 0)
@@ -59,6 +75,7 @@ export function searchPerfumes(perfumes: CatalogPerfume[], filters: SearchFilter
       slug: perfume.slug,
       gender: perfume.gender,
       tags: perfume.tags,
+      ageGroups: perfume.ageGroups ?? [],
       description: (perfume.description ?? "").slice(0, 300),
       pricesByMl: perfume.pricesByMl,
     }));
