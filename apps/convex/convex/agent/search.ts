@@ -16,7 +16,30 @@ export type SearchFilters = {
   tags: string[];
   keywords: string[];
   age?: number | null; // customer's age in years, if they said it
+  seed?: number; // if given, perfumes with the same score come out in a random order (same seed = same order)
 };
+
+// Small deterministic random generator, so a query stays reproducible for a given seed.
+function seededRandom(seed: number) {
+  let a = Math.floor(seed * 2 ** 32) >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffled<T>(items: T[], seed: number) {
+  const rand = seededRandom(seed);
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
+}
 
 // Same bands as perfumes.ageGroups in the schema.
 export function ageToGroup(age: number) {
@@ -69,7 +92,9 @@ export function searchPerfumes(perfumes: CatalogPerfume[], filters: SearchFilter
   const matches = scored.filter((x) => !askedForSomething || x.score > 0);
   const pool = matches.length > 0 ? matches : scored;
 
-  return pool
+  // Shuffle first, then sort by score: the sort is stable, so ties keep the random order
+  // and the same few perfumes don't win every time.
+  return (filters.seed === undefined ? pool : shuffled(pool, filters.seed))
     .sort((a, b) => b.score - a.score)
     .slice(0, MAX_RESULTS)
     .map(({ perfume }) => ({

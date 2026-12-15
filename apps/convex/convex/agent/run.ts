@@ -24,7 +24,10 @@ async function runTool(ctx: ActionCtx, name: string, rawArgs: string) {
   try {
     if (name === "search_catalog") {
       // Model output is untrusted text: Convex validates these args against tools.ts for us.
-      const results = await ctx.runQuery(internal.agent.tools.searchCatalog, JSON.parse(rawArgs));
+      const results = await ctx.runQuery(internal.agent.tools.searchCatalog, {
+        ...JSON.parse(rawArgs),
+        seed: Math.random(), // actions may use randomness; queries must stay deterministic
+      });
       const perfumes: FoundPerfume[] = results.map((p) => ({ name: p.name, slug: p.slug }));
       return { output: results, perfumes };
     }

@@ -67,6 +67,8 @@ export const searchCatalog = internalQuery({
     tags: v.array(v.string()),
     keywords: v.array(v.string()),
     age: v.union(v.number(), v.null()),
+    // Not part of the tool the model sees: run.ts adds it so ties are broken randomly.
+    seed: v.optional(v.number()),
   },
   handler: async (ctx, args) => {
     const perfumes = await ctx.db.query("perfumes").take(500);
