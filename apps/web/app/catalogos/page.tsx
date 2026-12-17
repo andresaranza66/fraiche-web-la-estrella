@@ -17,6 +17,7 @@ export default function CatalogosPage() {
               <h1 className="text-3xl tracking-wide">NUESTRA COLECCIONES</h1>
               <h2 className="text-sm text-[color:var(--color-neutral-700)]">
                 Encuentra las mejores ezencias para ti o para los que mas quieres, que mejor regalo que el un aroma que transmita tus sentimientos, recuerdos o simplemente para hacerte sentir especial.
+                Encuentra las mejores esencias para ti o para los que mas quieres, que mejor regalo que el un aroma que transmita tus sentimientos, recuerdos o simplemente para hacerte sentir especial.
               </h2>
             </div>
           </div>
