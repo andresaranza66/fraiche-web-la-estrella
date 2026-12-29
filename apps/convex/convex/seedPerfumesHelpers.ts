@@ -63,7 +63,26 @@ export const insertOne = internalMutation({
       imageUrl: undefined,
       createdAt: now,
       updatedAt: now,
+      // The search bar reads this field; without it the perfume never shows up in search.
+      searchText: [args.name, ...args.tags, args.description ?? ""].join(" ").toLowerCase(),
     });
+  },
+});
+
+// Fills searchText only for perfumes that are missing it (safe to run any time).
+// npx convex run seedPerfumesHelpers:backfillMissingSearchText
+export const backfillMissingSearchText = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const perfumes = await ctx.db.query("perfumes").take(1000);
+    const fixed: string[] = [];
+    for (const p of perfumes) {
+      if (p.searchText) continue;
+      const searchText = [p.name, ...(p.tags ?? []), p.description ?? ""].join(" ").toLowerCase();
+      await ctx.db.patch(p._id, { searchText });
+      fixed.push(p.name);
+    }
+    return { fixed };
   },
 });
 
